@@ -9,15 +9,17 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #12161f;
-      --text: #303846;
-      --muted: #6a7383;
-      --line: #d9dee7;
-      --panel: #f5f7fa;
+      --ink: #1b1f1c;
+      --text: #343a36;
+      --muted: #6d756f;
+      --line: #d5dbd6;
+      --panel: #eef2ef;
       --paper: #ffffff;
-      --accent: #1a4d73;
-      --accent-soft: #edf3f8;
-      --rule: #12161f;
+      --accent: #2f5a45;
+      --accent-deep: #244836;
+      --accent-soft: #e4efe8;
+      --rule: #1b1f1c;
+      --mark: #2f5a45;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,8 +27,7 @@
     body {
       font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
       color: var(--text);
-      background:
-        linear-gradient(160deg, #b7c0cc 0%, #d5dbe3 45%, #c2cad4 100%);
+      background: #c8cec9;
       line-height: 1.38;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
@@ -39,7 +40,7 @@
       background: var(--paper);
       display: grid;
       grid-template-columns: 58mm 1fr;
-      box-shadow: 0 12px 32px rgba(18, 22, 31, 0.14);
+      box-shadow: 0 10px 28px rgba(27, 31, 28, 0.12);
       overflow: hidden;
       position: relative;
     }
@@ -50,15 +51,24 @@
       left: 0;
       top: 0;
       bottom: 0;
-      width: 4px;
+      width: 5px;
+      background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 70%, #1b1f1c 100%);
+    }
+
+    .page::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 5px;
+      right: 0;
+      height: 2px;
       background: var(--accent);
     }
 
     .sidebar {
-      background:
-        linear-gradient(180deg, #f8fafc 0%, var(--panel) 55%, #eef2f6 100%);
+      background: var(--panel);
       color: var(--ink);
-      padding: 20px 14px 14px 16px;
+      padding: 22px 14px 14px 16px;
       border-right: 1px solid var(--line);
     }
 
@@ -67,9 +77,8 @@
       height: 84px;
       overflow: hidden;
       margin: 0 auto 12px;
-      border: 1px solid #c3ccd8;
-      outline: 3px solid #fff;
-      box-shadow: 0 0 0 1px #c3ccd8;
+      border: 1px solid #b7c0b9;
+      background: #fff;
     }
 
     .photo-wrap img {
@@ -91,11 +100,11 @@
 
     .role {
       text-align: center;
-      margin-top: 5px;
+      margin-top: 6px;
       font-size: 10px;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--accent-deep);
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
@@ -106,10 +115,10 @@
       font-weight: 700;
       letter-spacing: 0.11em;
       text-transform: uppercase;
-      color: var(--ink);
+      color: var(--accent-deep);
       margin-bottom: 7px;
       padding-bottom: 4px;
-      border-bottom: 1px solid #c3ccd8;
+      border-bottom: 2px solid var(--accent);
     }
 
     .contact-list {
@@ -151,10 +160,10 @@
       font-size: 8.5px;
       line-height: 1.25;
       padding: 2px 5px;
-      border-radius: 2px;
+      border-radius: 1px;
       background: #fff;
-      color: #3a4452;
-      border: 1px solid #c5ceda;
+      color: #2f3a33;
+      border: 1px solid #c2cdc6;
     }
 
     .edu-item strong {
@@ -169,10 +178,9 @@
     }
 
     .main {
-      padding: 18px 20px 12px 18px;
+      padding: 20px 20px 12px 18px;
       overflow: hidden;
-      background:
-        linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+      background: var(--paper);
     }
 
     .section { margin-bottom: 11px; }
@@ -188,6 +196,14 @@
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--mark);
+      flex: 0 0 auto;
     }
 
     .section-title::after {
@@ -207,7 +223,7 @@
     .job {
       margin-bottom: 8px;
       padding-left: 10px;
-      border-left: 2px solid #c8d2de;
+      border-left: 2px solid #c5d0c8;
     }
 
     .job-head {
@@ -225,8 +241,8 @@
 
     .job-company {
       font-size: 11px;
-      color: var(--accent);
-      font-weight: 600;
+      color: var(--accent-deep);
+      font-weight: 700;
       margin-bottom: 2px;
     }
 
@@ -281,10 +297,10 @@
     .project .stack span {
       font-size: 8.5px;
       background: var(--accent-soft);
-      border: 1px solid #c5ceda;
-      color: #3a4452;
+      border: 1px solid #c2cdc6;
+      color: #2f3a33;
       padding: 1px 5px;
-      border-radius: 2px;
+      border-radius: 1px;
     }
 
     .site-grid {
@@ -295,7 +311,7 @@
     }
 
     .site-grid a {
-      color: var(--accent);
+      color: var(--accent-deep);
       text-decoration: none;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -306,10 +322,10 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0;
-      margin-top: 7px;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 5px 0;
+      margin-top: 8px;
+      border: 1px solid var(--line);
+      background: var(--accent-soft);
+      padding: 6px 0;
       font-size: 10.5px;
       color: var(--text);
     }
